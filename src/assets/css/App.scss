@@ -1,0 +1,344 @@
+body{
+  font-family: "Spline Sans", sans-serif;
+}
+
+
+// define flex props
+
+@mixin flexCenterCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flexStartBetween {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+}
+
+@mixin flexCenterBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+@mixin flexCenterColumn {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+@mixin flexStartColumn {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+
+@mixin flexUnsetCenterColumn {
+  display: flex;
+  align-items: unset;
+  justify-content: center;
+  flex-direction: column;
+}
+
+@mixin flexStartCenterColumn {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+}
+
+@mixin flexCenterStart {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+// assign flex props
+
+.flexCenterCenter{
+  @include flexCenterCenter;
+}
+
+.flexStartBetween{
+  @include flexStartBetween;
+}
+
+.flexCenterColumn{
+  @include flexCenterColumn;
+}
+
+.flexCenterBetween{
+  @include flexCenterBetween;
+}
+
+.flexStartCenterColumn{
+  @include flexStartCenterColumn;
+}
+
+.flexCenterStart{
+  @include flexCenterStart;
+}
+
+.flexUnsetCenterColumn{
+  @include flexUnsetCenterColumn;
+}
+
+.flexStartColumn{
+  @include flexStartColumn;
+}
+
+
+
+
+
+
+// define colors
+
+$blackColor: #000000;
+$whiteColor: #fff;
+$yellowColor: #BEFF1D;
+$yellowLowOpacity: #2B3F29;
+$whitishGreen: #f1ffef;
+$greenColor: #81ea00;
+$greyColor :#1a1a1a;
+$lightGrey: #ECECEC;
+
+// assign colors
+
+.blackColor {
+  color: $blackColor;
+}
+
+.whiteColor {
+  color: $whiteColor;
+}
+
+.yellowColor {
+  color: $yellowColor;
+}
+
+.yellowLowOpacity {
+  color: $yellowLowOpacity;
+}
+
+.whitishGreen {
+  color: $whitishGreen;
+}
+
+.yellowGreenGradient{
+  // background-color:  $greenColor;
+  background: linear-gradient(to right, $greenColor, $yellowColor);
+}
+
+.yellowColorBg {
+  background-color: $yellowColor;
+}
+
+.greenColorBg{
+  background-color: $greenColor;
+}
+
+.valueCardBg{
+  background-color: $greyColor;
+}
+
+.lightGreyBg{
+  background-color: $lightGrey;
+}
+
+
+
+
+
+$logoWidth: 175px;
+$logoHeight: 35px;
+$screenSize992: 992px;
+$screenSize600: 600px;
+
+.logoSize {
+  width: $logoWidth;
+  height: $logoHeight;
+}
+
+
+.dynamicH1Size{
+    font-size: 20px;
+    width: 60%;
+    @media (min-width: $screenSize600){
+        font-size: 40px;
+    }
+    @media (min-width: $screenSize992){
+        font-size: 50px;
+    }
+}
+
+.dynamicParaSize{
+    font-size: 12px;
+    @media (min-width: $screenSize600){
+        font-size: 15px;
+    }
+    @media (min-width: $screenSize992){
+        font-size: 20px;
+    }
+}
+
+.dynamicParaSizeBig{
+    font-size: 14px;
+    @media (min-width: $screenSize600){
+        font-size: 22px;
+    }
+    @media (min-width: $screenSize992){
+        font-size: 30px;
+    }
+}
+
+
+
+
+
+
+
+
+.flexStyle {
+  width: 100%;
+  display: block; 
+
+  @media (min-width: $screenSize992) {
+    @include flexCenterCenter;
+  }
+}
+
+.miniLabelHome{
+  background-color: $whitishGreen;
+}
+
+.miniLabelFooter{
+  background-color: $yellowLowOpacity;
+}
+
+.formMiniLabels{
+  background-color: $whitishGreen;
+  transition: 0.2s;
+
+  &:hover{
+    background-color: $greyColor;
+    color: $whiteColor;
+  }
+}
+
+.homeHeaderText{
+  @include flexCenterColumn;
+  text-align: center;
+}
+
+.homeHeaderText h1{
+  width: 40%;
+}
+
+.homeHeaderText p{
+    width: 60%;
+}
+
+.footerText{
+  text-align: center;
+}
+
+.talkBtn, .consultBtn button, .consultBtn div{
+  background-color: $yellowColor;
+  color: $blackColor;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.talkBtn{
+    &:hover{
+        background-color: $blackColor;
+        color: $yellowColor;
+        
+        button{
+            background-color: $yellowColor;
+            color: $blackColor;
+        }
+    }
+}
+
+.talkBtn button, .consultBtn{
+    background-color: $blackColor;
+    color: $yellowColor;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.consultBtn{
+    &:hover{
+        background-color: $yellowColor;
+        color: $blackColor;
+        
+        button, div{
+            background-color: $blackColor;
+            color: $yellowColor;
+        }
+    }
+}
+
+
+
+.imagesNavigator{
+  border-color: $greenColor;
+  color: $greenColor;
+
+  &:hover{
+    background-color: $greenColor;
+    color: $whiteColor;
+  }
+}
+
+.isActive{
+  background-color: $greenColor;
+  color: $whiteColor;
+}
+
+.contactUsOverlay{
+  align-items: center;
+  background: #0006;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 9999;
+}
+
+
+.contactUsOverlayBox{
+  animation: popup-fadein .3s;
+  background: #fff;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 32px #0000002e;
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  max-width: 500px;
+  overflow: hidden;
+  padding: 2rem 1.5rem 1.5rem;
+  position: relative;
+  width: 95vw;
+}
+
+.contactUsOverflowForm{
+  overflow: scroll;
+}
+
+.contactUsOverflowForm::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+
+
